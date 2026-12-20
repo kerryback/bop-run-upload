@@ -1,0 +1,751 @@
+\documentclass[12pt]{scrarticle}
+\input{head.tex}
+\usepackage{booktabs} % for the tables
+\usepackage{xcolor}
+\newcommand{\bluefix}[1]{{\color{blue}#1}} % to accept the edits: \renewcommand{\bluefix}[1]{#1}
+
+\begin{document}
+\date{\today}
+
+\title{Empirical Pricing Factors\\ in Theoretical Economies}
+
+\author{Kerry Back\thanks{Jones Graduate School of Business and School of Social Sciences, Rice University} 
+\and Alexander Ober\thanks{Kellogg School of Management, Northwestern University} 
+\and Seth Pruitt\thanks{W.P.\ Carey School of Business, Arizona State University} }
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+
+
+\noindent We examine factor construction methodologies in simulated economies.  Complex factor construction methods perform  slightly better at estimating the SDF than simpler methods, but the gap in performance is economically small relative to the gap that is observed in the data. We argue that this is because the firm exposure to aggregate risk in the benchmark theoretical economies is simple. Introducing interactions or non-monotonicities in this firm exposure in the theoretical economies yields non-trivial performance gaps between complex and simple factor construction methods, while crash factors, non-linear prices of risk, or additional aggregate state variables do not. These results provide guidance on the economic modeling of complexity.
+\end{abstract}
+
+
+\clearpage\setcounter{page}{1}
+\doublespacing
+
+\section{Introduction}
+Modern, complex SDF estimation methods find higher out-of-sample Sharpe ratios than do simpler linear and portfolio-sorting methods. This increase in performance is economically significant---we would like to argue that it is also economically informative. 
+
+We simulate panels of data from three models, \citet*{bgn}, \citet{kp_2014}, and \citet{GS21}. We then evaluate the performance of Fama-French-Carhart (FFC), Fama-MacBeth-Rosenberg (FMR), and \citet*{dkkm} (DKKM) on this simulated data. Our goal is to understand what features of the theoretical economies can generate an economically non-trivial gap in performance between the complexity-based method of DKKM and the simpler methods due to FFC and FMR. 
+
+DKKM, FFC, and FMR provide methods to construct factors, to which we apply \citet{britten-jones} regressions to construct rolling estimates of the SDF that prices the cross section of asset returns. Although performance of DKKM is improving in the number of factors, the gap in performance (out of sample Sharpe ratios and Hansen-Jagannathan distances) between it and the simpler methods is economically small in the benchmark models. This result contrasts with the large performance gaps that are observed in the data, although we do note that the models were not intended to match this feature of the data. 
+
+We move on to study what features of the theoretical models might generate empirically realistic performance gaps between the complexity-based and simpler factor estimation methods. We think about this in two ways. First, in the benchmark models the SDFs are given by log-linear functions of aggregate states. We change the exogenous specification of the SDF in the models by introducing new aggregate state variables, crash factors, or relaxing the assumption of log linearity. Second, we consider changing firm exposures to aggregate risks. We change the latter by essentially modifying firm cash flows to be of the form $C_{i, t} e^{k_f y_t + c_f}$, where $y_t$ is a new aggregate state, and $k_f, c_f$ are industry-specific constants. Setting both to 0 recovers the original cash flows in the benchmark models.  
+
+We find more success in generating non-trivial performance gaps between simple and complex methods when pursuing the second of these. In particular, we find that a key mechanism is a non-linear relationship between observable characteristics and firm weights in the SDF portfolio. We discuss two types of this relationship: \emph{intrinsic} and \emph{interactive}. An intrinsic non-linear relationship is one that is characterized by a risk exposure that is non-monotonic or highly non-linear as a function of a single characteristic, as in a U-shaped portfolio pattern that holds in all double sorts. An interactive non-linear relationship is one that holds when we fail to account for the effects of another characteristic, as in a non-linear portfolio pattern that appears when we consider the corners of a double sort. 
+
+ To generate non-trivial performance gaps between simple and complex methods, we design the cash flows $C_{i, t} e^{k_f y_t + c_f}$ such that the SDF portfolio's weights are a nonlinear function of firm characteristics. We can generate the intrinsic relationship by selecting $(c_f, k_f)$ such that $k_f$ is U-shaped in firm size (in \cite{bgn} and \cite{kp_2014}) or leverage (in \cite{GS21}). In this case, firms which on average are very small or very large (or have very low or very high leverage) have large exposure to the aggregate state $y$. We can generate the interactive relationship as follows. Differences in $k_f$ across firms cause firms to differ in exposure to aggregate risk, and the importance of differences in $k_f$ depends on firms' asset structure.  This asset structure is proxied for by book-to-market in \cite{bgn} and \cite{kp_2014} and leverage in \cite{GS21}. We choose $c_f$ again so that firm size proxies for differences in $k_f$.
+
+We introduce crash factors, prices of risk that are nonlinear in an aggregate state, or additional aggregate cash-flow state variables that do not have the features described above to the benchmark economies. Unlike the intrinsic or interactive nonlinear relationships between characteristics and aggregate risk,  these modifications to the benchmark models do not generate a non-trivial gap in empirical performance of complex vs.\ simple factor construction methods. 
+
+
+\begin{comment}
+Below, we summarize the results in the benchmark models and the extensions of the models that generate intrinsic or interactive nonlinear relationships between firm characteristics and exposures to aggregate risks. 
+
+\paragraph{Where we're at now}
+
+We are happy with the statistical description of how features of models relate to performance gaps in the data. We would like to:
+\begin{enumerate}
+    \item Microfound the embedding of the additional components into the cash flows (we are considering the path described in Section \ref{sec:micro})
+    \item Calibrate these additional components 
+\end{enumerate}
+\end{comment}
+
+\section{Economic Models}\label{sec:economic models}
+
+Here we briefly outline salient features of the economic models. We provide more detailed descriptions of the models and their solutions in the appendices. We simulate the models at a monthly frequency to align with the standard frequency of data used in empirical asset pricing studies.
+
+\subsection{Berk, Green, and Naik (1999)}
+
+In the model of \citet*{bgn} (henceforth BGN), firms invest optimally given an exogenous pricing kernel and random investment opportunities.  The SDF at date $t$ for pricing cash flows at $t+1$ is 
+\begin{equation}
+m_{t+1} := \E^{-r_t - \frac{1}{2}\sigma_m^2 - \sigma_m \varepsilon_{t+1}}\,.
+\end{equation}
+The interest rate process is a \cite{vasicek} process:
+\begin{equation}
+r_{t+1} = r_t + \kappa(\theta - r_t) + \sigma_r \xi_{t+1}\,.
+\end{equation}
+Here, $\varepsilon$ and $\xi$ are sequences of iid standard normals that are contemporaneously correlated with each other.
+
+There are a fixed number of firms.  Each firm begins at date 0 with zero capital.  Each firm receives a take-it-or-leave-it investment opportunity each period.  All projects require the same amount of capital and are fully equity financed.  A project that is taken generates operating cash flows each period until it randomly dies.  Free cash flow is paid out to shareholders.
+
+The operating cash flow of each project has a time-invariant beta with respect to the SDF process shocks $\varepsilon$ and a time-invariant idiosyncratic risk.  The betas and idiosyncratic risks are drawn randomly for each firm and date from fixed distributions.  A project's net present value (NPV) depends on its beta and on the level of interest rates. Firms accept all positive NPV projects.  Because the project arrival processes are the same across firms, all firms have the same value of growth options at any point in time.  The value of growth options varies over time, because of variation in the interest rate.  The value of assets in place varies across firms at each point in time due to differences in past project quality.  The value of assets in place also depends on the interest rate. 
+
+The model generates the following data for each firm each period: 
+\begin{itemize}\setlength\itemsep{0pt}
+\item book value of equity = book value of assets
+\item market value of equity
+\item net income = operating cash flow
+\item stock return
+\end{itemize}
+From these, we calculate size, book-to-market, ROE, asset growth, and momentum ($t-12$ through $t-2$ returns).  BGN show that size, book-to-market, and momentum are correlated with subsequent returns. We calibrate the model following BGN, and simulate \numpanels panels of data with a period length of one month, as do BGN. Each panel has 500 firms and is simulated for 900 months, of which we discard the first 400 as burn-in.
+
+\subsection{Kogan and Papanikolaou (2014)}
+
+In \cite{kp_2014} (hereafter KP), firms likewise invest optimally given an exogenous pricing kernel. 
+The model is set in continuous time.  It has two aggregate state variables: a disembodied productivity process $x_t$ that affects the productivity of all capital, and a process $z_t$ that affects only the productivity (equivalently, the cost per productive unit) of newly installed capital. These variables are independent geometric Brownian motions:
+\begin{align*}
+\frac{\D x_t}{x_t} &= \mu_x  \,\D t + \sigma_x  \,\D B_{xt} \\
+\frac{\D z_t}{z_t} &= \mu_z \,\D t + \sigma_z \,\D B_{zt}\,.
+\end{align*}
+There are also firm-specific and project-specific productivity processes that are independent square-root processes.  The SDF process is given by 
+\[
+\frac{\D M_t}{M_t} = -r \,\D t - \gamma_x \,\D B_{xt} - \gamma_z \,\D B_{zt}\,.
+\]
+The risk-free rate $r$ is constant.
+
+Each firm begins at date 0 with zero capital. Firms acquire potential projects stochastically at a firm-specific rate that switches between high and low states. When presented with a new project at time $t$, a firm chooses how much capital to install and pays the investment cost, which depends on $z$. The project then produces cash flows until it randomly dies.  Cash flows depend on the capital invested, the economy-wide productivity process $x$ and the firm-specific and project-specific productivity processes.  
+
+We implement the continuous-time model in discrete time at a monthly frequency. We use simple Bernoulli approximations to the Poisson arrival and expiration of projects, and we use closed-form transition distributions to discretize the other continuous-time processes that describe the model. 
+The model generates the same list of data as in BGN. We use a monthly version of KP's calibration.\footnote{KP simulate at the weekly frequency and form annual observations.} We simulate \numpanels panels with the same dimensions as for BGN.
+
+\subsection{Gomes and Schmid (2021)}
+
+In \cite{GS21} (hereafter GS), firms invest optimally and can accumulate debt. GS assume the SDF is determined endogenously through market clearing with a household sector. To simplify our implementation of the model, we assume the SDF at date $t$ for pricing cash flows at $t+1$ is \[
+m_{t+1} := \E^{-r - \frac{1}{2} \gamma_x^2 - \gamma_x \nu_{x,t+1}}.
+\]
+There is a single aggregate productivity process $x_t$, which is an AR(1) process:
+\[
+x_t = (1 - \rho_x) \bar{x} + \rho_x x_{t-1} + \sigma_x \nu_{xt}.
+\]
+
+Each firm maximizes expected future profits, which are linear in its capital stock. The productivity of each firm's capital is determined by both aggregate productivity and an independent firm-specific process. Each period, firms receive an opportunity to increase their capital stock. Before deciding whether to invest, each firm observes the realization of the investment cost, which is independent across time and firms. Investment scales up capital stock by a factor $g$. Capital also has a constant maintenance cost per unit.
+
+Firms can access external financing. As in GS, issuing equity is costly. Whenever current-period cash flows are negative, the firm pays a financing cost equal to a fraction $\kappa_e = 0.025$ of the shortfall. Firms also access debt markets. Each firm issues a perpetual bond that pays a constant coupon unless the firm defaults, in which case future payoffs of the bond are zero. Firms default strategically whenever the equity value of the firm would be negative otherwise. Prior to default, they can refinance debt only if a refinancing shock occurs. That is, with probability $\zeta$, a firm repurchases all current outstanding debt and issues new debt at a cost. Debt is rationally priced using the same SDF, taking into account the cost of default, in which a fraction of firm assets can be recovered.
+
+We simulate the model at a monthly frequency. GS assume a mass of firms enter each period. We simplify by assuming only bankrupt firms are replaced. As in GS, we assume incoming firms have no debt, have firm-specific productivity drawn from its stationary distribution, and have a capital stock equal to a fraction of the average firm's capital stock. The model generates the same list of data as the other models, as well as additional leverage variables. Our calibration is largely a monthly version of GS's calibration,\footnote{GS do not specify their distribution of investment costs, though they state they select a uniform distribution to match a quarterly investment rate of 0.06 in the data. We do the same. We set $r$ to $0.10/12$ per month, and we select $\gamma_x = 0.5$, which implies a reasonable equity premium in simulated data.} which we use to simulate \numpanels panels with the same dimensions as for BGN.
+
+
+\subsection{SDFs in the Economic Models}\label{economic_sdf}
+
+BGN and KP specify exogenous SDF processes and use them to compute prices and returns, and we do the same in our version of the GS model.  There is no assumption of market completeness in any of the models, and the SDFs are nontradable.  As is well known, there is always a unique tradable SDF formed by projecting any SDF onto the linear span of the asset returns.  In our empirics, we work exclusively with excess returns, as is common, so we do not attempt to price the risk-free asset.  We call any (nonzero) random variable that is orthogonal to excess returns an SDF.  
+
+We choose a particular SDF following \cite{hansen-richard} and \citet{britten-jones}.  Conditional on information at date~$t$, we project the constant~1 onto the span of the excess stock returns to obtain an excess return $\gamma_t'R_{t+1}$, where $R_{t+1}$ denotes the vector of excess returns from $t$ to $t+1$ and $\gamma_t$ is a vector that depends only on date~$t$ information.  \cite{hansen-richard} call $\gamma_t'R_{t+1}$ the random variable that ``represents the expectation operator on the space of excess returns'' (it is the Riesz representation).  The residual $1-\gamma_t'R_{t+1}$ is orthogonal to excess returns, and we call it the conditional tradable SDF.  We  compute $\gamma_t$ and the conditional tradable SDF in each of the three economic models at each date.
+
+The economic models are dynamic, and the vector $\gamma_t$ varies randomly over time, depending on date~$t$ information.  The models are also non-Markovian in the sense that $\gamma_t$ is history dependent rather than depending only on a set of date-$t$ state variables.  {The models are relatively simple, but their non-Markovian nature complicates} an empiricist's estimation of the conditional tradable SDF from past returns.
+
+% \subsection{GS}
+
+\section{Empirical Methods}\label{sec:econometric models}\label{sec:empirical models}
+
+In the factor models that we study, all factors are excess returns.  We can mimic the construction of Section~\ref{economic_sdf} for each factor model to compute $\beta_t$ such that $1-\beta_t'F_{t+1}$ is orthogonal to the factors, where $F_{t+1}$ denotes the vector of factor (excess) returns from~$t$ to $t+1$.  The excess return $\beta_t'F_{t+1}$ has the maximum Sharpe ratio among all portfolios of the factors.  
+
+In actual empirical work, we observe the factors, but, of course, we do not know $\beta_t$ (nor $\gamma_t$).  We can estimate $\beta_t$ in-sample by computing the tangency portfolio of factors, but the real test of a model is how well it performs out of sample.  This means that we need to estimate $\beta_t$ using only information available at date~$t$.  We follow the usual technique of estimating over rolling windows (as described further below).  This produces $\hat \beta_t'F_{t+1}$, which we call the estimated mean-variance efficient (MVE) portfolio return, and $1-\hat \beta_t'F_{t+1}$, which we call the estimated SDF.
+
+The goal of factor modeling is to minimize pricing errors.  This is equivalent to minimizing the Hansen-Jagannathan distance \citep{hj} and to maximizing the Sharpe ratio \citep{barillas-shanken}.  So, we evaluate factor models by evaluating how close $\hat \beta_t'F_{t+1}$ is to $\gamma_t'R_{t+1}$ either in the $L^2$ norm or in terms of their Sharpe ratios.  Obviously, this comparison depends not just on the alternative sets of factors but also on the method used to estimate the vector $\beta_t$ for each set of factors.
+
+We evaluate each model using the true conditional moments of returns, which are known in the simulations. With a 360-month estimation window, and after the months needed to construct the characteristics, each panel contains 125 out-of-sample months. The Sharpe ratio that we report is the average over these months of the true conditional Sharpe ratio of $\hat \beta_t'F_{t+1}$. The Hansen-Jagannathan distance depends on the scale of the estimated portfolio, so for every model we follow \citet{dkkm} and evaluate the SDF $1 - b\,\hat \beta_t'F_{t+1}$, where $b$ is the ratio of the average mean to the average second moment of $\hat \beta_t'F_{t+1}$ over the evaluation months.
+
+To estimate $\beta_t$, we follow \citet{dkkm} by running the Britten-Jones regression over rolling 360-month windows with the regression being penalized (ridge) regression when the number of factors is large.  We also tried ridge regression for the small factor models FFC and FMR described below, but it underperformed OLS, and we do not report the results.  Next, we describe how the various sets of factors are constructed.  We present the details of the ridge regression in Section~\ref{ss:ridge}.
+
+\subsection{FFC and FMR}
+
+We replicate the \citet{fama-french-2015} construction of SMB, HML, RMW, and CMA and include UMD \citep{carhart} as well as the value-weighted market excess return to form the six-factor Fama-French-Carhart (FFC) model.   For the Gomes-Schmid model, we also construct a leverage factor which we call LMU (levered minus unlevered) using the same recipe as for HML, RMW, and CMA.
+
+We also run \citet{fama-macbeth} regressions on size, book-to-market, momentum, profitability, and asset growth (and leverage in the Gomes-Schmid model).  We standardize the portfolios implicit in the Fama-MacBeth regressions \citep{rosenberg, fama76} to be 100\% long and 100\% short and use the portfolio returns in conjunction with the equally weighted market excess return to form what we call the Fama-MacBeth-Rosenberg (FMR) model.\footnote{We use the equal weighted market excess return because the FMR regressions weight stocks equally.  The equally weighted market excess return is the intercept in the FMR regression when the characteristics are de-meaned in each cross section.  We could run weighted FMR regressions to achieve value weighting or something between equal and value weighting, but we do not explore that.} 
+
+ 
+
+\subsection{DKKM}
+
+We use the same five characteristics (six in the Gomes-Schmid model, which includes leverage), along with the aggregate states of the model (the risk-free rate in BGN, aggregate productivity in GS, and the additional state $y$ in the models that have one), to implement the \citet*{dkkm} (henceforth DKKM) method.  DKKM use random Fourier features to create potentially a very large number of factors.\footnote{\cite{dkkm} discuss complex models in general, and, as they point out, this is only one particular way to generate such a model.  See also \citet{kelly_malamud_2025}.}  We follow their recipe to form various sets of what we call DKKM factors, with 6, 36, 360, and 3,600 factors.  
+
+Let $M$ denote the number of DKKM factors. Let $C_t$ denote the $N \times L$ matrix of rank-standardized characteristics at date $t$, where $L$ is the number of characteristics. From $C_t$, we generate an $N \times M$ matrix of random characteristics as follows.\footnote{We augment $C_t$ with one column for each aggregate state, which takes the same value for all firms in a month. The states are standardized and scaled to have a range comparable to that of the ranked characteristics. We abuse notation by calling this augmented matrix $C_t$ and including the added columns in $L$.} Let $W$ denote an $(M/2) \times {L}$ matrix whose entries are sampled from the standard normal distribution, and let $\gamma$ denote a length $M/2$ vector whose entries are sampled uniformly from $\{0.5, 0.6, \ldots, 1\}$.  We use the same $W$ and $\gamma$ for all $t$.  We work with the matrix $C_t(\gamma \odot W)'$, where $\gamma \odot W$ denotes element by element multiplication of  $\gamma$ with each column of $W$.  We compute an $N \times M$ matrix of random characteristics by taking sines and cosines of the elements of $C_t(\gamma \odot W)'$ and stacking the sines and cosines as separate columns.  
+Denote the resulting matrix by $\Phi_t$. 
+
+Each column of $\Phi_t$, divided by the number of stocks $N$, gives the weights of one portfolio. The returns of these portfolios from $t$ to $t+1$ are the DKKM factor realizations $F_{t+1} = \Phi_t'R_{t+1}/N$. We do not add the market return as a separate factor. Because the results depend on the random draw of $W$ and $\gamma$, we repeat the procedure for 20 draws and report averages of the performance measures across draws.
+
+
+\subsection{Ridge Regression}\label{ss:ridge}
+
+The ridge regression is 
+\begin{equation}\label{ridge}
+  \min_\beta \quad \frac{1}{360} \sum_{i=0}^{359} \left(1 - \beta' F_{t-i}\right)^2 + z \sum_{k = 1}^M \beta_k^2\,,
+\end{equation}
+where $z$ is a penalty parameter. We consider values of $z$ from $10^{-9}$ to $10$. The tables report performance for each combination of $z$ and $M$. When we report a single value for DKKM, we use for each economy the $z$ with the highest average Sharpe ratio when $M = 3{,}600$.
+
+The ridge regression problem has a closed-form solution. Let $X$ denote the $360 \times M$ matrix of past factor returns and $y$ the $360$-vector of target values (ones for the Britten-Jones regression). The solution is $\hat \beta = (X'X + 360z I)^{-1} X'y$, where the factor 360 comes from the $1/360$ in \eqref{ridge}. Rather than directly inverting the $M \times M$ matrix $(X'X + 360z I)$, we use eigendecomposition. When $M \le 360$, we compute the eigendecomposition $X'X = V\Lambda V'$, where $V$ is the matrix of eigenvectors and $\Lambda$ is the diagonal matrix of eigenvalues. Then
+\[
+(X'X + 360z I)^{-1} = V(\Lambda + 360z I)^{-1} V'\,,
+\]
+and the ridge solution becomes $\hat \beta = V(\Lambda + 360z I)^{-1} V' X'y$. Because $\Lambda$ is diagonal, the matrix $(\Lambda + 360z I)^{-1}$ is computed element-wise as $1/(\lambda_i + 360z)$, requiring no matrix inversion.
+
+When the number of factors exceeds the number of time periods ($M > 360$), computing the $M \times M$ matrix $X'X$ becomes expensive, particularly for the large factor models we consider (up to $M = 3{,}600$). In this case, we use the kernel trick: exploiting the matrix identity
+\[
+(X'X + a I)^{-1} X' = X' (XX' + a I)^{-1} \quad \text{for any } a > 0\,,
+\]
+we\footnote{This identity can be verified by noting that $(X'X + a I) X' (XX' + a I)^{-1} = X' XX' (XX' + a I)^{-1} + a X' (XX' + a I)^{-1} = X' (XX' + a I) (XX' + a I)^{-1} = X'$.} instead compute the eigendecomposition $XX' = U\Lambda U'$ of the $360 \times 360$ matrix $XX'$, and the solution becomes $\hat \beta = X' U(\Lambda + 360z I)^{-1} U' y$. This has complexity $O(360^3)$ regardless of $M$, allowing ridge regression to be computed efficiently even when the number of factors is much larger than the sample size.
+
+\section{Benchmark Models}
+
+In the benchmark version of the calibrated models, the complex DKKM method outperforms the simpler methods only slightly. Figure \ref{fig:complexity_benchmark} reports performance metrics of the different factor construction methods in each of the three models. Performance tends to improve in the number of DKKM factors, although any outperformance of the simpler methods is small in economic terms.
+
+We interpret these results as an indication that the data-generating processes of these models are simple relative to true data. Figure \ref{fig:weights_benchmark} displays estimated SDF portfolio weights as a function of characteristics (book-to-market in BGN and KP and leverage in GS).  Consistent with our interpretation, the true SDF portfolio's weights appear roughly monotonic and linear in BGN and GS, which the different estimation procedures are able to capture. In KP, the true weights vary less as a function of book-to-market and flatten for high values, while all of the estimated weights are increasing in book-to-market.
+
+Table~\ref{tab:fama} reports the performance of FFC and FMR, and Table~\ref{tab:dkkm_benchmark} reports the performance of DKKM relative to FMR for each ridge penalty and number of factors. In BGN and KP, the Sharpe ratio of the best DKKM model with 3,600 factors is within 0.003 of that of the better of FFC and FMR. In GS, it is higher by 0.025 per month. The results for Hansen-Jagannathan distances are similar. DKKM does not improve on the better of FFC and FMR by more than 0.002 in BGN and KP, while in GS, DKKM reduces the HJ distance from 0.125 to 0.073.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Images (notes)/complexity_benchmark.pdf}
+\caption{Performance in the benchmark models. Out-of-sample Sharpe ratio (top) and Hansen--Jagannathan distance (bottom). Dashed lines are FMR and FFC, and blue is DKKM as a function of the number of factors, for the ridge penalty with the highest average Sharpe ratio at 3,600 factors. }
+\label{fig:complexity_benchmark}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Images (notes)/weights_benchmark.pdf}
+\caption{Portfolio weights in the benchmark models. Estimated and true firm weights are fitted in sample using a neural net whose inputs are the cross-sectionally {rank-standardized} firm characteristics. Each curve shows the average fitted weight as a function of the characteristic on the horizontal axis. }
+\label{fig:weights_benchmark}
+\end{figure}
+
+Table~\ref{tab:weightcorr} reports the average cross-sectional rank correlation between each method's portfolio weights and the weights of the true SDF portfolio. In the benchmark models, the correlations of the DKKM weights with the true weights are 0.56, 0.47, and 0.59 in BGN, KP, and GS, compared with 0.48, 0.36, and 0.58 for the better of FFC and FMR. DKKM weights are therefore somewhat closer to the true weights in BGN and KP, and no closer in GS, which is consistent with the small differences in performance. In all three models, the correlations are well below one for every method, so even where the true weights are close to linear in a characteristic, a large component of their cross-sectional variation is not recovered.
+
+\section{Extensions to Increase Underlying Complexity}\label{sec:extensions}
+
+We consider extensions of the benchmark models in an effort to generate an economically meaningful performance gap between DKKM and the simpler methods, as is observed in the data. We try several alternatives, which include modifying the exogenous SDF to allow for nonlinear prices of risk, different distributions (crashes), or additional factors. We also try introducing nonlinearities in firms' exposures to aggregate risk. We show that the second is more fruitful in terms of generating an economically meaningful performance gap between simpler and more complex factor construction methods.
+
+Let us first describe how we modify the {models} in order to generate nonlinearities in firms' exposures to aggregate risk. {We} augment each firm's cash flows with an exposure to an additional aggregate state $y$, so that cash flows are modified from $C_{it}$ to
+\[
+C_{it}\,e^{k_f y_t + c_f},
+\] 
+where $f$ denotes an industry, $k_f$ is the industry's exposure to $y$ and $c_f$ is the log of its cash-flow level. We try to choose $\{k_f, c_f\}$ appropriately so that the relationship between firm cash flows and aggregate risk is either interactively or intrinsically non-linear. 
+
+Let us first briefly describe how we choose these parameters. We provide more details in Appendix~\ref{app:extensions}, and we also note that these choices are somewhat ad hoc{. Section~\ref{sec:micro} provides an interpretation in terms of the prices of industries' inputs}. 
+
+\paragraph{Interactive.} $k_f$ can be either positive or negative and averages to zero across industries. $c_f$ increases in $k_f$ by more than is needed to offset the effect of the exposure on the firm's value, so industries with a positive exposure to $y$ are larger and size helps to reveal the type $f$ of a firm. A firm's exposure to aggregate risk is effectively determined by the product of $k_f$ and the firm's asset structure, as determined by their book-to-market in KP and BGN and by leverage in GS. Book-to-market and leverage determine how relevant a given exposure to $y$ is. In GS, we modify the original model by fixing each firm's coupon per unit of capital at birth, so that leverage varies across firms for reasons unrelated to productivity.
+
+\paragraph{Intrinsic.} $k_f$ is chosen to be non-monotonic, or U-shaped, along a particular firm characteristic on average. In KP, $c_f$ is chosen so that the firms that are most exposed to $y$ (largest $k_f$) are the smallest and largest firms. In BGN, we obtain the same pattern by also giving each industry a scale that multiplies both the investment cost and the cash flows of its projects. The scale, which is different from $c_f$, changes firm size but not the NPV of a project per unit invested, and $c_f$ is chosen to only offset the effect of the risk exposure $k_f$ on value. In GS, the coupon per unit of capital of each firm is drawn and fixed when the firm is initially born, and the firms that are most exposed to $y$ are either the most or least levered. In all cases, firms' exposure to the aggregate state $y$ is a non-monotonic function of their size or leverage.
+
+Figures~\ref{fig:complexity_3b} and~\ref{fig:complexity_3c} show the performance of each method in the interactive and intrinsic extensions, and Figures~\ref{fig:weights_3b} and~\ref{fig:weights_3c} show the corresponding portfolio weights. The gaps in performance between DKKM and the simpler methods are substantially larger from an economic perspective than in the benchmark models, except in the intrinsic extension of KP, where the performance gap is more modest. 
+
+The projection of the estimated and true SDF portfolio weights on characteristics suggests that DKKM is much better able to match non-monotonicities or interactions in the firms' exposures to aggregate risks. In the intrinsic extension of GS, only DKKM matches the peak in the true weights at low leverage. In BGN, all three methods produce a U shape in size, and DKKM comes closest to its depth. In KP, DKKM matches the true weights less well, as it puts too little weight on the largest firms. {In the interactive extensions, DKKM closely matches how the relationship between weights and book-to-market or leverage changes with firm size. The difference is largest in KP, where the FMR weights are nearly flat. 
+
+}{Table~\ref{tab:weightcorr} summarizes how close each method's weights is to the true weights, using the average cross-sectional rank correlation between the two. With interactive exposures, the correlations of DKKM with the true weights are 0.77, 0.68, and 0.95 in BGN, KP, and GS, compared with 0.68, 0.24, and 0.87 for the better of FFC and FMR. With intrinsic exposures, they are 0.32, 0.32, and 0.51 for DKKM, compared with 0.14, 0.23, and $-0.18$. The advantage of DKKM is most pronounced in the interactive extension of KP and in the intrinsic extensions of BGN and GS. Elsewhere it is between 0.08 and 0.09, which is similar to the benchmark versions of BGN and KP and to several of the extensions below, in which DKKM does not earn a higher Sharpe ratio. }
+
+Table~\ref{tab:summary} summarizes the gaps, and Tables~\ref{tab:dkkm_interactive} and~\ref{tab:dkkm_intrinsic} report the performance of DKKM relative to FMR for each ridge penalty and number of factors. The gap in monthly Sharpe ratios between DKKM and the better of FFC and FMR is 0.052 in BGN, 0.155 in KP, and 0.081 in GS with interactive exposures, and 0.057, 0.017, and 0.081 with intrinsic exposures. DKKM also reduces the Hansen-Jagannathan distance relative to the better of the two simpler methods, by 0.034, 0.071, and 0.082 with interactive risk exposures and by 0.035, 0.009, and 0.059 with intrinsic nonlinear risk exposures.
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Images (notes)/complexity_3b.pdf}
+\caption{Performance in the interactive complexity models. Out-of-sample Sharpe ratio (top) and Hansen--Jagannathan distance (bottom). Dashed lines are FMR and FFC, and blue is DKKM as a function of the number of factors, for the ridge penalty with the highest average Sharpe ratio at 3,600 factors. }
+\label{fig:complexity_3b}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Images (notes)/weights_3b.pdf}
+\caption{Portfolio weights in the interactive complexity models. Estimated and true firm weights are fitted in sample using a neural net whose inputs are the cross-sectionally {rank-standardized} firm characteristics. Each curve shows the average fitted weight as a function of the characteristic on the horizontal axis{, conditional on firm size}. }
+\label{fig:weights_3b}
+\end{figure}
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Images (notes)/complexity_3c.pdf}
+\caption{Performance in the intrinsic complexity models. Out-of-sample Sharpe ratio (top) and Hansen--Jagannathan distance (bottom). Dashed lines are FMR and FFC, and blue is DKKM as a function of the number of factors, for the ridge penalty with the highest average Sharpe ratio at 3,600 factors. }
+\label{fig:complexity_3c}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Images (notes)/weights_3c.pdf}
+\caption{Portfolio weights in the intrinsic complexity models. Estimated and true firm weights are fitted in sample using a neural net whose inputs are the cross-sectionally {rank-standardized} firm characteristics. Each curve shows the average fitted weight as a function of the characteristic on the horizontal axis. }
+\label{fig:weights_3c}
+\end{figure}
+
+
+\paragraph{Other extensions.}
+
+We also consider {three} other extensions, which focus on modifying the exogenous specification of the SDF. In the first, $y$ is a crash factor {whose only priced risk is a} rare, large decline. In the second, cash flows are unchanged, but the price of risk increases nonlinearly as a function of an aggregate state. In the third, $y$ is an additional priced state to which all firms have the same exposure. Appendix~\ref{app:extensions} provides details.
+
+None of these extensions widens the gap in performance between simple and complex factor construction methodologies. As Table~\ref{tab:summary} shows, the gap in monthly Sharpe ratios between DKKM and the better of FFC and FMR is between $-0.005$ and $0.009$ in BGN and KP. In GS, it is between 0.015 and 0.020, which is no larger than the gap of 0.025 in the benchmark model. Figures~\ref{fig:complexity_crash}--\ref{fig:complexity_state} show the performance of each method, and Tables~\ref{tab:dkkm_crash}--\ref{tab:dkkm_state} report the results. The additional state variable is a useful comparison for the interactive and intrinsic extensions. It adds the same type of priced state, and in GS it fixes firms' debt in the same way, but it does not widen the performance gap. This suggests that what matters is how risk exposures vary nonlinearly with firm characteristics, rather than simply increasing the number of risk factors.
+
+
+\section{Microfoundation} \label{sec:micro}
+
+{The extensions in Section~\ref{sec:extensions} multiply each firm's cash flows by $e^{k_f y_t + c_f}$, where $y_t$ is an additional aggregate state. This section provides a microfoundation for this modification to the cash flows,} $C_{i, t} \to C_{i, t} e^{k_f y_t + c_f}${, and uses it to interpret the choices of $k_f$ and $c_f$ that we make.} This microfoundation is broadly applicable to all three models that we simulate.
+\begin{comment}
+\subsection*{Competitive unlisted firms}
+
+Assume each firms is in an industry $f$ which determines their type. Every firm in the panel in industry $f$ sells the same good at the same price. The price is set by the cost of the industry's unlisted producers, and the loading $b_f$ is determined by the produce costs' exposure to the aggregate state $y$.
+
+\textbf{The industry.}
+
+\begin{itemize}
+\item \emph{The good and demand.} Each type $f$ defines an industry which sells a homogeneous good. Demand is $D_f(P_{ft}, y_t)$, which is a decreasing function of price $P_{ft}$. Its form does not matter, and $X_{ft}\,P_{ft}^{-\eta_f}$ is an example.
+\item \emph{Listed firms.} The firms in the panel of type $f$ produces from capital it has already installed (projects in BGN and KP14, the capital stock in GS21). 
+\item \emph{Unlisted firms.} A large number of small producers which produce any quantity at the unit cost $m_{ft}$. They can be viewed as private firms
+\item \emph{The shock.} The unlisted firms have unit cost $m_{ft} = \bar m_f\,e^{k_f y_t}$. The level $\bar m_f$ and the cost loading $k_f$ are two of the industry's primitives.
+\end{itemize}
+\textbf{The equilibrium.} Let $S_{ft}$ be the total quantity the listed firms of industry $f$ produce in month $t$. Assume the market is large enough that
+
+\[
+S_{ft} < D_f(m_{ft}, y_t) \quad \text{in every month.}
+\]
+
+Then the equilibrium is unique:
+
+\[
+P_{ft} = m_{ft} = \bar m_f\,e^{k_f y_t}, \qquad q^{U}_{ft} = D_f(m_{ft}, y_t) - S_{ft} > 0 .
+\]
+
+\begin{itemize}
+\item At a price larger than $m_{ft}$, unlisted firms would enter and undercut. Below that price, they would not produce, and the listed firms alone could not meet demand. At a price of $m_{ft}$ the unlisted firms are willing to supply any quantity, and they supply the residual demand $q^{U}_{ft}$.
+\end{itemize}
+\textbf{Cournot competition.} Suppose that are $N$ listed firms, each with unit cost $m_{ft}$, and that every firm, listed or unlisted, chooses its quantity taking the others' quantities as given. A listed firm can sell any quantity up to what it produces. Let $\eta_f$ be the elasticity of demand and let $\lambda_{ft} = S_{ft}/D_f(P_{ft}, y_t)$ denote listed firms' share of the market. Each unlisted firm sells the share $(1-\lambda_{ft})/N$, and its first-order condition yields
+
+\[
+P_{ft} = \frac{m_{ft}}{1 - \dfrac{1-\lambda_{ft}}{N\,\eta_f}} .
+\]
+
+\begin{itemize}
+\item \emph{Listed firms sell everything they produce.} A listed firm with the market share $s_{it}$ gains $P_{ft}\,(1 - s_{it}/\eta_f)$ from selling one more unit,  which is positive when $s_{it} < \eta_f$, so the firm sells its whole output for any $N$.
+\item \emph{A small number of unlisted firms.} The price is $m_{ft}$ plus a markup, which depends on the listed share $\lambda_{ft}$. The listed firms' output affects the price, and a listed firm's revenue depends on the state of every other firm in its industry.
+\item \emph{A large number of unlisted firms.} The markup goes to 1 as $N$ grows, and $P_{ft} \to m_{ft}$ irrespective of the listed share. The equilibrium above is this limit.
+\end{itemize}
+\textbf{A listed firm's revenue.} A listed firm that produces the quantity $q_{it}$ has revenue
+
+\[
+P_{ft}\,q_{it} = \bar m_f\,e^{k_f y_t}\,q_{it} ,
+\]
+where $q_{it}$ is the model's cash flow, and
+
+\[
+\theta_f = \bar m_f, \qquad b_f = k_f .
+\]
+
+\subsection*{Monopolist firms}
+
+Assume again that firms are in an industry $f$ which determines their type. Each firm in the panel sells its own good, setting the price as a monopolist. Demand for each good in an industry $f$ is determined by the aggregate state $y$, and exposure $b_f$ is determined by demand's exposure to $y$.
+
+\textbf{The industry.}
+
+\begin{itemize}
+\item \emph{The goods and demand.} Each firm $i$ of industry $f$ sells its own good. Buyers pay the price $p_{it} = a_{ft}\,q_{it}^{-1/\sigma}$ for the quantity $q_{it}$, where $\sigma > 1$ is the elasticity of demand. Firms set prices as if demand for one good does not depend on the price or quantity of any other good, so the firms do not interact.
+\item \emph{Firms.} A firm produces with a flexible labor input $l_{it}$, which it hires each month at the price $w$. Its output is $q_{it} = Z_{it}\,l_{it}^{\beta}$ with $0 < \beta \le 1$. $Z_{it}$ is the firm's productive capacity, which is determined by the firm's capital and its state at the start of the month.
+\item \emph{The shock.} $y_t$ affects demand for the goods produced by industry $f$. $a_{ft} = \bar a_f\,e^{k_f y_t}$, which is the same for every firm in the industry. The level $\bar a_f$ and demand's exposure $k_f$ are industry specific. $w$ is independent of $y$.
+\end{itemize}
+\textbf{The firm's problem.} The firm chooses its price, quantity  and labor. It is constrained by the demand for its good and by its technology:
+
+\[
+\max_{p_{it},\,q_{it},\,l_{it}} \;\; p_{it}\,q_{it} - w\,l_{it}
+\qquad \text{subject to} \qquad
+p_{it} = a_{ft}\,q_{it}^{-1/\sigma}, \qquad q_{it} = Z_{it}\,l_{it}^{\beta} .
+\]
+Producing the quantity $q_{it}$ requires the input $l_{it} = (q_{it}/Z_{it})^{1/\beta}$, so its cost is $w\,(q_{it}/Z_{it})^{1/\beta}$. Write $\rho = 1 - 1/\sigma$. Substituting both constraints, the firm chooses quantity to solve:
+\[
+\max_{q_{it}} \;\; a_{ft}\,q_{it}^{\rho} - w\left(\frac{q_{it}}{Z_{it}}\right)^{1/\beta} .
+\]
+The optimum equates marginal revenue and marginal cost:
+\[
+\underbrace{\rho\,a_{ft}\,q_{it}^{\rho-1}}_{\text{marginal revenue}}
+= \underbrace{\frac{w}{\beta\,q_{it}}\left(\frac{q_{it}}{Z_{it}}\right)^{1/\beta}}_{\text{marginal cost}} .
+\]
+Marginal revenue is $\rho\,p_{it}$, so the price is a markup over marginal cost:
+\[
+p_{it} = \frac{\sigma}{\sigma-1} \times \text{marginal cost} .
+\]
+Write $\phi = \beta\rho$, so that $0 < \phi < 1$. Then:
+
+\[
+q_{it} = \left(\frac{\phi\,a_{ft}\,Z_{it}^{1/\beta}}{w}\right)^{\frac{\beta}{1-\phi}},
+\qquad
+p_{it} = a_{ft}\,q_{it}^{-1/\sigma},
+\qquad
+l_{it} = \left(\frac{\phi\,a_{ft}\,Z_{it}^{\rho}}{w}\right)^{\frac{1}{1-\phi}} .
+\]
+
+\begin{itemize}
+\item \emph{The firm restricts its output.} A price taking firm would produce until price equalled marginal cost. The monopolist produces less, at the point at which the price is equal to $\sigma/(\sigma-1)$ times marginal cost.
+\item \emph{The division of revenue.} Optimization implies $w\,l_{it} = \phi\,p_{it}\,q_{it}$. The firm spends the share $\phi$ of its revenue on the input and keeps the share $1-\phi$.
+\end{itemize}
+\textbf{A firm's profit.} Profit is the share $1-\phi$ of revenue $a_{ft}\,q_{it}^{\rho}$. Substituting the optimal quantity,
+\[
+\pi_{it} = (1-\phi)\left(\frac{\phi}{w}\right)^{\frac{\phi}{1-\phi}}
+\left(a_{ft}\,Z_{it}^{\rho}\right)^{\frac{1}{1-\phi}}
+= \bar a_f^{\frac{1}{1-\phi}}\; e^{\frac{k_f}{1-\phi}\,y_t}\; C_{it},
+\qquad
+C_{it} = (1-\phi)\left(\frac{\phi}{w}\right)^{\frac{\phi}{1-\phi}} Z_{it}^{\frac{\rho}{1-\phi}} .
+\]
+$C_{it}$ only depends on the firm's state. Relabelling it as the model's own cash flow, this is the cash flow of firms with
+\[
+\theta_f = \bar a_f^{\frac{1}{1-\phi}}, \qquad b_f = \frac{k_f}{1-\phi} .
+\]
+
+\begin{itemize}
+\item \emph{The exposure is larger than demand's.} $b_f$ exceeds $k_f$ because the firm produces more when demand is high, so its profit is more sensitive to $a_{ft}$.
+\end{itemize}
+\end{comment}
+
+Assume each firm is in an industry $f$ which determines its type. Every firm in the panel produces the same final good and sells it at a price of 1. An industry is the set of firms that produce using the same input, which is bought from upstream suppliers that are industry-specific. The price of the input is set by the suppliers' cost, which is exposed to the aggregate state $y$.
+
+In particular, assume the firm solves
+\[
+\max_{q_{it}} \;\; Z_{it}\,q_{it}^{\beta} - p_{ft}\,q_{it} \,, \qquad 0 < \beta < 1 .
+\]
+It optimally chooses quantity $q$ of the input good which it buys at price $p_{ft}$. It produces $Z_{it}\,q_{it}^{\beta}$ of the output good, which it sells to consumers. The output good is the numeraire. 
+
+Suppliers have constant unit cost $\bar m_f e^{\kappa_f y_t}$, and compete to supply any quantity at that cost, so the price of the input is $p_{ft} = \bar m_f e^{\kappa_f y_t}.$
+
+The firm's optimization yields 
+\[
+\beta\,Z_{it}\,q_{it}^{\beta-1} = p_{ft}
+\qquad\Longrightarrow\qquad
+q_{it} = \left(\frac{\beta\,Z_{it}}{p_{ft}}\right)^{\frac{1}{1-\beta}},
+\]
+so output is 
+$Z_{it}^{\frac{1}{1-\beta}}\left(\frac{\beta}{p_{ft}}\right)^{\frac{\beta}{1-\beta}} .$
+Substituting the price of the input, profit is
+\[
+(1-\beta)\left(\frac{\beta}{p_{ft}}\right)^{\frac{\beta}{1-\beta}} Z_{it}^{\frac{1}{1-\beta}}
+= \bar m_f^{-\frac{\beta}{1-\beta}}\; e^{-\frac{\beta\,\kappa_f}{1-\beta}\,y_t}\; C_{it},
+\qquad
+C_{it} = (1-\beta)\,\beta^{\frac{\beta}{1-\beta}}\,Z_{it}^{\frac{1}{1-\beta}} .
+\]
+Defining $Z_{it}$ such that $C_{it}$ is the benchmark model's cash flow, cash flows are given by $C_{it} e^{k_f y_t + c_f}$ where 
+\[
+e^{c_f} = \bar m_f^{-\frac{\beta}{1-\beta}}, \qquad k_f = -\,\frac{\beta\,\kappa_f}{1-\beta} .
+\]
+
+{Each firm's choice of the input $q_{i, t}$ is static, so the firm's problem is the same apart from substituting $C_{it} e^{k_f y_t + c_f}$ for $C_{it}$. An industry is characterized by the average price of its input, determined by $\bar m_f$, and by the exposure of the price to $y$, $\kappa_f$. Industries with cheaper inputs have higher cash flows (a larger $c_f$), and industries whose input becomes cheaper when $y$ increases have cash flows that increase in $y$ (a positive $k_f$). The extensions with interactive and intrinsic risk exposures therefore amount to assumptions about how the level and the exposure of input prices are related across industries.}
+
+{As an example, let $y$ measure how cheap it is to trade across borders, so that a high value of $y$ corresponds to low freight costs and tariffs and few disruptions to supply chains. Consider inputs that differ in where they are sourced. For instance, suppose that $\beta = 0.8$, so that firms spend most of their revenue on the input. Then $\kappa_f = -k_f/4$ and $\log \bar m_f = -c_f/4$, so the differences in input prices across industries and states that are needed are a quarter of the differences in cash flows.}
+
+\paragraph{{Interactive.}} {Assume that input prices increase in $y$ in some industries and decrease in $y$ in others, and the industries whose input becomes cheaper when $y$ increases are also the industries whose input is cheaper on average. These industries are characterized by both a positive value of $k_f$ and a high value of $c_f$, so their firms are larger, which is why size helps to reveal a firm's exposure to $y$. In the example, assume the industries with $k_f > 0$ import their input. Imported inputs become cheaper when trade is cheap, and they are cheap on average, which is why they are imported. The industries with $k_f < 0$ use domestic inputs that can also be exported, such as grain, timber, or natural gas. These become more expensive when trade is frictionless, because foreign buyers bid for them. Industries whose inputs are not traded are characterized by a value of $k_f$ that is close to zero. The largest exposures that we use are $k_f = \pm 0.07$ in BGN, $\pm 0.14$ in KP, and $\pm 0.10$ in GS, which correspond to input prices that move by 1.75\%, 3.5\%, and 2.5\% for a one-standard-deviation change in $y$. In BGN, the most expensive input costs about 1.4 times as much as the cheapest.}
+
+\paragraph{{Intrinsic.}} {Assume that prices decrease in $y$ in some industries and do not depend on $y$ in others, and the exposed industries include both those with the smallest and those with the largest firms. In KP, these differences in size result from the average price of the input. In BGN, they result from the size of an industry's projects, which corresponds to a feature of its technology. In GS, an industry also determines a firm's leverage, and the exposed industries are those with the lowest and the highest coupons. In the trade efficiency example, sourcing an input domestically is the default, and an industry imports its input for one of two reasons. Either importing is substantially cheaper, or there is no domestic producer of the input. The first group has a low $\bar m_f$ and contains the largest firms. The second has no cost advantage, and its firms are the smallest because their cash flows are discounted due to their exposure to $y$. Industries that buy inputs domestically are not exposed and lie in between. In KP, where $k_f = 0.35$ in the most exposed industries, the input price decreases by about 9\% following a one-standard-deviation increase in $y$. The average input price of the largest exposed industry is about 11\% lower than that of the unexposed industry, and that of the smallest is roughly equal to that of the unexposed industry.}
+
+{It is worth noting that this input cost microfoundation does not explain why shocks to $y$ are priced, which we take as given.}
+
+\section{\bluefix{Conclusion}}
+
+{We simulate three calibrated production-based models and ask whether a complex factor construction method estimates the SDF better than simple methods. In the benchmark versions of the models it does, but only slightly, and by much less than in the data. Firms' exposures to aggregate risk in the models are close to monotonic functions of one or two characteristics, which sorted portfolios and cross-sectional regressions capture well.}
+
+{We then study what features of the models are required to widen the performance gap. Changes to the SDF alone does not. With an additional crash factor, nonlinear prices of risk, and an additional priced state which all firms are equally exposed to, the gap about is as small as in the benchmark models. Changes to how risk exposures vary across firms do. When a firm's exposure to an additional state depends on the interaction of two characteristics, or is a non-monotonic function of a characteristic, the complex method earns an economically larger Sharpe ratio and comes closer to the true SDF than the simple methods in all three models.}
+{These results suggest that models intended to match the performance of complex methods in the data need heterogeneity in risk exposures that characteristics reveal only nonlinearly, rather than richer aggregate dynamics. Our extensions are stylized. }
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Images (notes)/complexity_crash.pdf}
+\caption{Performance in the models with a crash factor. Out-of-sample Sharpe ratio (top) and Hansen--Jagannathan distance (bottom). Dashed lines are FMR and FFC, and blue is DKKM as a function of the number of factors, for the ridge penalty with the highest average Sharpe ratio at 3,600 factors.}
+\label{fig:complexity_crash}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Images (notes)/complexity_price.pdf}
+\caption{Performance in the models with a nonlinear price of risk. Out-of-sample Sharpe ratio (top) and Hansen--Jagannathan distance (bottom). Dashed lines are FMR and FFC, and blue is DKKM as a function of the number of factors, for the ridge penalty with the highest average Sharpe ratio at 3,600 factors.}
+\label{fig:complexity_price}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Images (notes)/complexity_state.pdf}
+\caption{Performance in the models with an additional state variable. Out-of-sample Sharpe ratio (top) and Hansen--Jagannathan distance (bottom). Dashed lines are FMR and FFC, and blue is DKKM as a function of the number of factors, for the ridge penalty with the highest average Sharpe ratio at 3,600 factors.}
+\label{fig:complexity_state}
+\end{figure}
+
+\clearpage
+\appendixpage
+\begin{appendices}
+\numberwithin{equation}{section}
+
+\section{Berk, Green, and Naik (1999)}
+
+
+The SDF at date $t-1$ for pricing cash flows at $t$ is $M_t/M_{t-1}$, which is given by
+\begin{equation}\label{logsdf}
+\log M_{t} = \log M_{t-1} - r_{t-1} - \frac{1}{2}\sigma_m^2 - \sigma_m \varepsilon_{t}\,.
+\end{equation}
+The interest rate process is a \cite{vasicek} process:
+\begin{equation}\label{interestrate}
+r_{t} = r_{t-1} + \kappa(\theta - r_{t-1}) + \sigma_r \xi_{t}\,.
+\end{equation}
+Here, $\varepsilon$ and $\xi$ are sequences of independent standard normals that are contemporaneously correlated with each other, and $\sigma_m$, $\sigma_r$, $\kappa$, and $\theta$ are constants.  Let $\rho_{mr}$ denote the correlation between $\varepsilon_t$ and $\xi_t$.
+
+Each firm receives a single take-it-or-leave-it investment opportunity each period.  The cost of each investment opportunity is the same and is taken as the numeraire.  A project that is taken at time $s$ is alive and delivers cash flows at date $s+1$ with probability $1-\pi$ for a constant $\pi$.  Conditional on being alive at date $t$ for $t>s$, it is likewise alive and delivers cash flows at date $t+1$ with probability $1-\pi$.  Conditional on being alive at $t>s$, the cash flow at date $t$ of a project that was taken at date $s$ is given by
+\begin{equation}\label{cashflow}
+\log C_{st}^i = \overline{C} - \frac{1}{2} \sigma_{is}^2 +  \sigma_{is} \left(\rho_{is} \varepsilon_{t} + \sqrt{1 - \rho_{is}^2} \eta_{st}^i\right)\,,
+\end{equation}
+where $\overline{C}$ is a constant, $\sigma_{is}$ and $\rho_{is}$ are observed at date $s$, and the $\eta_{st}^i$ are independent standard normals that are independent of the $\varepsilon$ and $\xi$ sequences.  The conditional correlation between the log cash flow and $\Delta \log M$ is $-\rho_{is}$.  
+
+Following BGN, set $\beta_{is} = \sigma_m\sigma_{is}\rho_{is}$.   Following BGN, $\beta_{is}$ is drawn independently across time and across firms from a translated exponential distribution with support $(-\infty, \beta^*]$, for a constant $\beta^*$, and $\sigma_{is}$ is drawn from a uniform distribution with endpoints determined by $\beta_{is}/\sigma_m$ to ensure that $\rho_{is} = \beta_{is}/(\sigma_m\sigma_{is})$ is between $-1$ and $+1$.
+
+The operating cash flow of firm $i$ at date $t$ is
+$$\text{OCF}^i_t :=\sum_{s<t} C^{i}_{st}\chi^i_{st}\,,$$
+where $\chi^i_{st}$ is the indicator for the project that arrived at $s$ being alive at $t$.
+The free cash flow is 
+$$\text{FCF}^i_t = \text{OCF}^i_t - \chi^i_{tt}\,.$$
+Here, $\chi^i_{tt}$ is the indicator for the project that arrived at $t$ being taken at $t$.  Free cash flow is paid out to shareholders.
+
+The value at date $t$ of a project that arrived at $s<t$, after cash flows at date $t$ are realized, is
+$$V_{st}^i = \mathbb{E}_t \left[\sum_{u=t+1}^\infty \frac{M_u}{M_t}C_{su}^i {\chi_{su}^i}\right]$$
+BGN show that, conditional on the project being alive at $t$, 
+$$V_{st}^i = \E^{\overline{C} - \beta_{is}}D(r_t)$$
+where $D(r)$ denotes the value of a perpetual consol with coupons declining at rate $\pi$.  Thus, the value of assets in place at date $t$ for firm~$i$ is
+$$A^i_t :=\E^{\overline{C}}D(r_t)\sum_{s\le t}\chi^i_{st}\E^{-\beta_{is}}\,.$$
+
+The value of growth options is the same for each firm and depends on the interest rate.  Denote it by $J^*(r_t)$.  BGN show that 
+\begin{equation}
+J^*(r) = \E^{\overline{C}}\sum_{u=1}^\infty \sum_{k=1}^\infty {(1-\pi)^k}\int_{-\infty}^{\beta^*} \E^{-\beta}J(r, u, k, r^*_{\beta})f(\beta)\,\D \beta\,,
+\end{equation}
+where $J(r, u, k, r^*_\beta)$ denotes the value at date 0 when the interest rate is $r$ of a European call option maturing at $u$ on a discount bond maturing at $u+k$ with strike price determined by $r^*_\beta$, which is the solution of an implicit equation, and where $f$ denotes the translated exponential density function of each $\beta_{is}$ as described above.  Conditional on the strike price, the call option values have closed form solutions. 
+
+It follows that the excess return of firm $i$ from $t$ to $t+1$ is 
+\begin{equation}
+\frac{A^i_{t+1} + J^*(r_{t+1}) + \text{FCF}^i_{t+1}}{A^i_t + J^*(r_t)} - \E^{r_t}\,.
+\end{equation}
+
+Let $R_{t+1}$ denote the $N$--vector of excess stock returns from $t$ to $t+1$.  As discussed in the text, we can calculate a particular SDF by regressing the constant~1 on the excess returns, which means that the SDF is
+$$1 - \mathbb{E}_t[R_{t+1}]'\mathbb{E}_t[R_{t+1}R_{t+1}']^{-1}R_{t+1}\,.$$
+We need to compute the vector
+$$\mathbb{E}_t[R_{t+1}R_{t+1}']^{-1}\mathbb{E}_t[R_{t+1}]\,.$$
+Equivalently (in theory, though not numerically), we need to compute the solution $x$ to the system of linear equations $Ax=b$ where $A=\mathbb{E}_t[R_{t+1}R_{t+1}']$ and $b = \mathbb{E}_t[R_{t+1}]$.
+BGN calculate $\mathbb{E}_t[R_{t+1}]$.  The additional complication is to calculate the expectation of products and squares of excess returns and to solve the system of linear equations.
+
+To calculate the expectation of products and squares of excess returns, we need to evaluate the following integrals:
+\begin{equation} 
+    \mathbb{E}_t\left[\int_{-\infty}^{\beta^*} ((e^{\overline{C}-\beta}  D(r_{t+1}) - 1)^+)^2 f(\beta)\,\D \beta\right]
+    \end{equation}
+\begin{equation}
+    \mathbb{E}_t\left[\int_{-\infty}^{\beta^*} \int_{-\infty}^{\beta^*} (e^{\overline{C}-\beta}  D(r_{t+1}) - 1)^+ (e^{ \overline{C}-\beta'} D(r_{t+1}) - 1)^+f(\beta)f(\beta')\,\D \beta \,\D \beta'\right]
+\end{equation}
+\begin{equation}
+    \mathbb{E}_t\big[J^*(r_{t+1})^2\big] 
+    \end{equation}
+\begin{equation}
+    \mathbb{E}_t\big[D(r_{t+1})^2\big] 
+    \end{equation}
+\begin{equation}
+    \mathbb{E}_t\big[D(r_{t+1}) J^*(r_{t+1})\big]
+    \end{equation}
+\begin{equation}
+    \mathbb{E}_t\left[\int_{-\infty}^{\beta^*} J^*(r_{t+1}) (e^{\overline{C}-\beta}  D(r_{t+1}) - 1)^+f(\beta)\,\D \beta\right]
+    \end{equation}
+\begin{equation}
+    \mathbb{E}_t\left[\int_{-\infty}^{\beta^*} D(r_{t+1}) (e^{\overline{C}-\beta}  D(r_{t+1}) - 1)^+f(\beta)\,\D \beta\right]
+    \end{equation}
+\begin{equation}\label{A8}
+    \mathbb{E}_t\left[J^*(r_{t+1}) e^{\gamma \xi_{t+1}}\right]
+    \end{equation}
+\begin{equation}\label{A9}
+    \mathbb{E}_t\big[D(r_{t+1}) e^{\gamma \xi_{t+1}}\big]
+    \end{equation}
+\begin{equation} \label{A10} 
+    \mathbb{E}_t\left[\int_{-\infty}^{\beta^*} (e^{\overline{C}-\beta}  D(r_{t+1}) - 1)^+ e^{\gamma \xi_{t+1}}f(\beta)\,\D \beta\right]
+\end{equation}
+In \eqref{A8}--\eqref{A10}, $\gamma$ denotes $\sigma_{it}\rho_{it}\rho_{mr}$ and is treated as a constant, because it is known at date $t$. The conditional expectations are all integrals over the shock $\xi_{t+1}$ to the interest rate at date $t+1$. We compute any inner integrals over $\beta, \beta'$ analytically, for given values of $J^*(r_{t+1})$ and $D(r_{t+1})$, and then compute the outer integrals over $\xi_{t+1}$ by Gauss-Hermite quadrature.
+
+
+\section{Kogan and Papanikolaou (2014)}
+
+The economy-wide productivity parameters and the SDF process are as described in the text.  Firms acquire new projects at firm-specific arrival rates $\lambda_{it} = \lambda_i \times \tilde \lambda_{it}.$ Here, $\tilde \lambda_{it}$ follows a two-state continuous-time Markov chain, and $\lambda_i$ is a firm-specific constant drawn from a shifted negative log-uniform distribution. 
+
+Firm~$i$ chooses how much capital to invest in any project $j$.  If project $j$ of firm~$i$ arrives at date $s$ and firm~$i$ invests $K$, then firm~$i$ incurs an investment cost $z_s^{-1} x_s K$ at date $s$.  Subsequently, the project produces cash flows at rate 
+$$\epsilon_{it} u_{jt} x_t K^{\alpha}$$
+for $t>s$ until the project expires, which occurs at rate $\delta.$  The processes $\epsilon_{i}$ and $u_{j}$ are independent square-root processes with mean equal to 1. The process  $\epsilon_{i}$ is firm specific, while $u_{j}$ is specific to project $j$ of firm $i$, and $u_{js}=1$ if project $j$ arrives at date $s$.
+
+KP show that the market value of a project that arrived at date $s$ and is alive at date $t \ge s$, conditional on capital $K$ having been invested, is 
+\[
+\mathbb{E}_t \left[\int_{t}^{\infty}  \frac{M_\tau}{M_t} e^{- \delta(\tau - t)}\epsilon_{i\tau} u_{j\tau} x_\tau K^{\alpha} \,\D \tau \right] = A(\epsilon_{it}, u_{jt}) x_t K^{\alpha}\,,
+\]
+for a bilinear function $A$. When choosing how much to invest in a project, a firm trades off the present value of future cash flows with the investment cost. The optimal investment in project $j$ of firm~$i$ that arrives at time $s$ is 
+\[
+K_{ij} = (\alpha z_s A(\epsilon_{is}, 1))^{\frac{1}{1 - \alpha}}\,.
+\]
+
+As in BGN, the value of the firm is equal to the value of its assets in place plus the value of its growth options. The value of the assets in place at time $t$ is equal to the sum of the present values of live projects: 
+\[
+x_t \sum_{ j \in \mathcal J_{it}} A(\epsilon_{it}, u_{jt}) K_{ij}^{\alpha},
+\]
+where $\mathcal J_{it}$ is the set of projects that are alive at date $t$. 
+KP also show that the value of firm $i$'s growth options at time $t$ is equal to 
+\[z_t^{\frac{\alpha}{1 - \alpha}} x_t G(\epsilon_{it}, \lambda_{it})\,,
+\]
+for a function $G$ that solves an ordinary differential equation. The total market value of the firm is 
+\[
+V^i_t = x_t \sum_{ j \in \mathcal J_{it}} A(\epsilon_{it}, u_{j t}) K_{ij}^{\alpha} + z_t^{\frac{\alpha}{1 - \alpha}} x_t G(\epsilon_{it}, \lambda_{it})\,.
+\] 
+
+To simulate the model, we discretize it at a monthly frequency. We approximate the Poisson arrival rate and expiration of projects by a simple Bernoulli approximation, and we use closed-form transition distributions to discretize the other continuous-time processes that describe the model. Without loss of generality, take one unit of time to equal a month. Operating cash flows from date $t-1$ to date $t$ are 
+\[
+\text{OCF}^i_t =
+\sum_{j \in \mathcal J_{i, t-1}} \epsilon_{it} u_{jt} x_{t} K_{ij}^{\alpha}\, ,
+\]
+Let $\chi_{it}$ denote the indicator function for whether a project arrives to firm $i$ during the period $(t-1, t)$.  We assume only one project can arrive during each period, and, if a project arrives, it arrives at date $t$.  Then, free cash flows are
+\[
+\text{FCF}^i_t := \text{OCF}^i_t- \chi_{it}z_{t}^{-1} x_{t} (\alpha z_t A(\epsilon_{it}, 1))^{\frac{1}{1 - \alpha}}\,.
+\]
+Firm $i$'s gross return between dates $t$ and $t+1$ is
+\begin{equation*}
+R_{i,t+1} = \frac{V^i_{t+1} + \text{FCF}_{t+1}^i}{V^i_t}\,.
+\end{equation*}
+
+As in BGN, we need to compute the vector
+$$\mathbb{E}_t[R_{t+1}R_{t+1}']^{-1}\mathbb{E}_t[R_{t+1}]\,,$$
+where $R_{t+1}$ denotes the $N$--vector of excess stock returns from $t$ to $t+1$. Evaluating the first two moments of returns requires computing several expectations numerically:
+\begin{equation}\label{B1}  
+\mathbb{E}_t \left[A(\epsilon_{i, t+1}, 1)^{\frac{1}{1 - \alpha}} A(\epsilon_{i, t+1}, u_{s, t+1})\right]
+\end{equation}
+\begin{equation} 
+\mathbb{E}_{t} \left[A(\epsilon_{i, t+1}, 1)^{\frac{2}{1 - \alpha}}\right]
+\end{equation}
+\begin{equation}
+\mathbb{E}_t\left[ A(\epsilon_{i, t+1}, 1)^{\frac{1}{1 - \alpha}}\right]
+\end{equation}
+\begin{equation}\label{B4}
+\mathbb{E}_t \left[G(\epsilon_{i, t+1}, \lambda_{i, t+1})\right]
+\end{equation}
+\begin{equation}  \label{B5} 
+\mathbb{E}_t \left[A(\epsilon_{i, t+1}, 1) G(\epsilon_{i, t+1}, \lambda_{i, t+1})\right]
+\end{equation}
+\begin{equation} \label{B6} 
+\mathbb{E}_t \left[G(\epsilon_{i, t+1}, \lambda_{i, t+1})^2\right]
+\end{equation}
+\begin{equation}\label{B7} 
+\mathbb{E}_t \left[G(\epsilon_{i, t+1}, \lambda_{i, t+1}) A(\epsilon_{i, t+1}, 1)^{\frac{1}{1 - \alpha}}\right].
+\end{equation} 
+These expectations integrate over the distribution of $\epsilon_{i, t+1}$ given $\epsilon_{i, t}$, using closed-form expressions for the discrete transition function of a square-root process and standard numerical integration routines in Python. The expectation \eqref{B1} also integrates over the conditional distribution of $u_{s, t+1}$, while the expectations \eqref{B4}-\eqref{B7} also integrate over the conditional distribution of $\lambda_{i, t+1}.$
+
+\section{Gomes and Schmid (2021)}
+
+In our implementation of GS, aggregate productivity is the only aggregate state variable. It evolves according to an AR(1) process:
+\begin{equation*}
+    x_t = (1 - \rho_x) \bar x + \rho_x x_{t-1} + \sigma_x \nu_{xt}\, . 
+\end{equation*}
+The SDF at date $t-1$ for pricing cash flows at $t$ is $M_t/M_{t-1}$, which we assume is given by
+\begin{equation}\label{logsdf_gs} % was a duplicate of the label logsdf in Appendix A
+\log M_{t} = \log M_{t-1} - r - \frac{1}{2}\gamma_x^2 - \gamma_x \nu_{xt}\,.
+\end{equation}
+This assumption is a simplification relative to GS, who assume pricing is determined by market clearing with an optimizing household sector.
+
+Each firm maintains a capital stock $k$. The productivity of firms' capital is determined both by aggregate productivity $x$, and by firm-specific productivity $z$, which evolves according to an independent AR(1) process. Each period, each firm receives a single take-it-or-leave-it investment opportunity.  The cost of investment $i$ is drawn from a uniform distribution $H$. If a firm invests in a given period, its capital stock is scaled up by $g$. If not, its capital stock remains unchanged. Firms invest, denoted by a dummy $\chi$ set to equal 1, if their investment cost is sufficiently low. Each firm also pays a maintenance cost equal to a fraction $\delta$ of capital per period.
+
+Firms can access debt markets. As mentioned in the text, a firm whose cash flow before investment costs is negative pays an equity financing cost equal to a fraction $\kappa_e$ of the shortfall. To simplify notation, we omit this cost from the expressions below. Firms issue perpetual bonds which pay a coupon $b$ each period. If firms receive a refinancing shock with probability $\zeta$, they repurchase all outstanding debt and issue new debt at a proportional cost $\kappa_b.$ The occurrence of a refinancing shock is denoted by a dummy $\eta$ equal to 1 with probability $\zeta$.
+
+A firm's equity value determined before its investment cost is realized is denoted $V(k, b, z, \eta, x)$. At the start of any period, equityholders strategically default if $V(k, b, z, \eta, x)$ is negative. Default is characterized by a cutoff for firm-specific productivity, $\tilde z(k, b, \eta, x)$, below which default occurs. If a firm defaults, debtholders receive $\phi (k + (\exp(x + z) - \delta) k),$ which is equal to a fraction $\phi$ of the firm's assets plus its current cash flows.
+
+Given an effective tax rate $\tau$, operating cash flows are given by \[
+\text{OCF}(k, z, x) = (1 - \tau) (\exp(x + z) - \delta)k\, .
+\]
+Moreover, free cash flows of a firm are given by \[
+\text{FCF}(k, b, z, \eta, x, i) = \text{OCF}(k, z, x) - (1 - \tau) b -  \chi k i\, . 
+\]
+
+GS express the market values of equity and debt in terms of Bellman equations. The Bellman equation for the market value of debt, denoted $B(k, b, z, x)$, is given by:
+\begin{multline*}
+B(k, b, z,x) \\
+= \mathbb{E} \left[ M(x, x')\left(\mathbbm{1}_{z' \geq {\tilde z}(k', b, \eta', x')} [b + B(k', b, z', x')] + \mathbbm{1}_{z' < \tilde z(k', b, \eta', x')} \phi (1 - \delta {+} \exp(x' + z')) k'\right) \right]\,.
+\end{multline*}
+We suppress time subscripts and use primes to denote random variables over which the expectation is taken. The two terms inside the integral denote payoffs if default does not and does occur, respectively. 
+
+If a firm invests, the market value of its equity is equal to 
+\begin{multline*}
+V_I(k, b, z, \eta, x, i) = \max_{b'}\left[\text{OCF}(k, z, x) - (1 - \tau) b - ik\right.\\
+\left.+ \eta[(1 - \kappa_b) B(gk, b', z, x) - B(gk, b, z, x)] \right.\\
+\left.+  \mathbb{E}\left[ M(x, x') \mathbbm{1}_{{z' \geq \tilde z(gk, b', \eta', x')}} V({gk}, b', z', \eta', x')\right]\right]\, .
+\end{multline*}
+The maximization over $b'$ applies only if $\eta = 1$, and otherwise $b' = b$. Denote the market value of equity if the firm does not invest by $V_0(k, b, z, \eta, x),$ which satisfies a similar Bellman equation. The investment decision is determined by an optimal cutoff for the investment cost, $\bar i(k, b, z, \eta, x),$ below which investment is undertaken. 
+
+The market value of equity $V$ before the investment cost is realized is the expected value of the maximum of $V_0, V_I$, where the expectation is taken over the investment cost. The firm defaults if and only if this expected value is negative. 
+
+The solution of the model is simplified slightly by homogeneity of prices in $(k, b).$ Nonetheless, the above Bellman equations are solved numerically, by alternating between value iteration for the market price of debt and the market price of equity. The stability of the alternating value iteration is improved substantially by adding noise to the default outcome (or equivalently, the default cutoff $\tilde z$) (e.g., \citealp{Chatterjee2012, GS21}). Specifically, future market prices $V$ are replaced by $V + \epsilon$, where $\epsilon$ is a small iid noise term that is integrated over. 
+
+We compute the return of a firm from date $t$ to $t+1$ as 
+\begin{equation*}
+ \frac{V_{t+1} }{ V_{t} - \mathbb{E}_t\text{FCF}_t -\eta[(1 - \kappa_b) B_{t+1} - B_t]},
+\end{equation*}
+where we have replaced the arguments of cash flows, equity values and debt values with time subscripts. Because $V$ is computed before the investment cost is realized, we take the expectation over the date $t$ investment cost before subtracting free cash flows in the denominator.
+
+Let $R_{t+1}$ denote the $N$--vector of excess stock returns from $t$ to $t+1$. Once again, we need to compute the vector
+$$\mathbb{E}_t[R_{t+1}R_{t+1}']^{-1}\mathbb{E}_t[R_{t+1}]\,.$$ This requires numerical computation of expectations involving the functions $V$ and $B$. These expectations integrate over realizations of aggregate productivity, firm-specific productivities, firm-specific investment costs, and refinancing shocks. Given numerical solutions for $V$ and $B$, integrals over the firm-specific investment costs and refinancing shocks can be computed analytically. Integrals over aggregate and firm-specific productivities are computed by Gauss-Hermite quadrature.
+
+% ---- new appendix (2026-12-17): construction of the extensions ----
+
+\section{Construction of the Extensions}\label{app:extensions}
+
+This appendix describes the extensions to the models, which include a change to debt in GS described below. Table~\ref{tab:extensions} lists the parameter values. 
+
+\subsection{Preliminaries}
+\paragraph{Additional aggregate state.} All the extensions except the nonlinear price of risk introduce an additional aggregate state $y_t$. It is a stationary AR(1) process with mean zero, unit variance, and an annual mean-reversion rate of 0.35, and its shocks are independent of all other shocks. Shocks to $y$ are priced, with an annual price of risk $\gamma_y$, except in the crash extension described below. Cash flows are multiplied by $e^{k_f y_t + c_f}$. This factor multiplies the cash flows of each project in BGN and KP, and output $\exp(x_t + z_{it})k_{it}$ in GS. Firms internalize this change in the cash flows when they make investment decisions. When there are multiple industries, each firm is assigned to one at random with equal probability, and its industry does not change.
+
+\paragraph{Choice of $c_f$.} Because shocks to $y$ are priced, a higher value of $k_f$ decreases the value of a given cash flow stream. Let $V(k)$ denote the value, when $y_t = 0$, of a project (BGN and KP) or a riskless perpetuity (GS) whose cash flows are multiplied by $e^{k y_t}$. We set
+\[
+c_f = \omega\,\log \frac{V(\bar k)}{V(k_f)}\,,
+\]
+where $\bar k$ is the exposure of a reference industry. When $\omega = 1$, $c_f$ is chosen to offset the effect of risk exposure on the value of a project. When $\omega > 1$, it more than offsets the effect of a larger risk exposure, so more exposed industries are larger.
+
+\paragraph{Debt in GS.} In the interactive, intrinsic, and additional state extensions of the benchmark GS model, we fix each firm's capital structure, so that leverage varies across firms for reasons unrelated to productivity. Each firm draws a coupon per unit of capital $b_i$, uniformly from 16 equally spaced values between 0.1 and 0.9, which is fixed through its lifetime. It does not refinance, and when it invests it issues enough debt to keep $b_i$ unchanged. Firms that replace bankrupt firms draw a new coupon. In the other two extensions, firms choose their debt as in the benchmark version of the model.
+
+\subsection{Extensions}
+\paragraph{Interactive exposure.} $k_f$ varies across industries and switches sign, and $\omega > 1$, so size helps to reveal $k_f$. The effect of $k_f$ on a firm's risk depends on how exposed its price is to current cash flows. In BGN and KP, this depends on the share of assets in place, which is related to book-to-market. In GS, it depends on the firm's coupon, which is related to market leverage.
+
+\paragraph{Intrinsic exposure.} Industries are ordered in such a way that $k_f$ is U-shaped, and equal to zero for the middle industry (close to zero for firms with intermediate coupons in GS). Also, $\omega = 1$. The construction of these industries differs by model:
+\begin{itemize}\setlength\itemsep{0pt}
+\item \emph{BGN.} Each industry has a scale that multiplies both the cost and the cash flows of its projects. The scale changes a firm's size but not its returns or its other characteristics. It is separate from $c_f$, which is \[c_f = \log\frac{V(0)}{V(k_f)}\,.\]
+\item \emph{KP.} Each industry has a cash flow level $\ell_f$, and we add $\log \ell_f$ to $c_f$, so \[c_f = \log \ell_f + \log\frac{V(0)}{V(k_f)}\,.\] The levels $\ell_f$ are chosen so that the most exposed industries contain the smallest and the largest firms. The levels $\ell_f$ are not themselves monotonic in firm size, because risk exposure also affects firm size.
+\item \emph{GS.} Exposure depends on the firm's coupon, $k_i = 5.9\,(b_i - 0.5)^2$, so the firms with the least and the most debt are the most exposed. Both $k$ and $c$ are therefore firm- rather than industry-specific, and \[c_i = \log\frac{V(0)}{V(k_i)}\,.\]
+\end{itemize}
+
+\paragraph{Additional state variable.} All firms have the same exposure $k$, and $c_f = 0$. Firms' risks still differ, but only through the share of assets in place or the coupon, each of which is related to a single characteristic.
+
+\paragraph{Crash factor.} Ordinary shocks to $y$ are not priced. Instead, with probability 1\% each month, $y$ falls to $-3.5$, after which it recovers at its usual rate. The SDF is increased by a factor of $e^2$ in a crash. All firms have the same risk exposure $k_f = k$ in BGN and KP, given in Table~\ref{tab:extensions}. In GS, the exposure is $k_{it} = 0.10\,\tilde z_{it}$, where $\tilde z_{it}$ is the firm's productivity, standardized to have mean zero and unit variance. In all three models, $c_f = 0$.
+
+\paragraph{Nonlinear price of risk.} The price of an aggregate risk is multiplied by
+\[
+\min\left(1 + 0.25\,s_t^2,\; 3\right),
+\]
+where $s_t$ is an aggregate state standardized to have mean zero and unit variance. In BGN, $s_t$ is the interest rate, and the multiplier applies to the price of the shocks to project cash flows. To keep project values tractable, we average the multiplier within seven equally likely ranges of the interest rate. In GS, $s_t$ is aggregate productivity, and the multiplier is applied to $\gamma_x$. In KP, the aggregate states are not stationary, so $s_t$ is a separate unpriced state with the same dynamics as $y_t$, and the multiplier applies to $\gamma_x$.
+
+\begin{table}[p]
+\centering
+\singlespacing\footnotesize
+\begin{tabular}{llll}
+\toprule
+ & BGN & KP & GS \\
+\midrule
+\multicolumn{4}{l}{\emph{Interactive exposure}} \\
+\quad Exposure $k_f$ & $\pm 0.01, \pm 0.035, \pm 0.07$ & $\pm 0.02, \pm 0.07, \pm 0.14$ & $\pm 0.03, \pm 0.10$ \\
+\quad Offset $\omega$ & 3.5 & 1.2 & 1.2 \\
+\quad Price of risk $\gamma_y$ & 2.5 & 2.5 & 6.0 \\[4pt]
+\multicolumn{4}{l}{\emph{Intrinsic exposure}} \\
+\quad Exposure $k_f$ & 0.35, 0.09, 0, 0.09, 0.35 & 0.35, 0.09, 0, 0.09, 0.35 & $5.9\,(b_i - 0.5)^2$ \\
+\quad Scale or level $\ell_f$ & 0.33, 0.61, 1, 1.49, 1.99 & 0.38, 0.74, 1, 0.92, 0.58 & --- \\
+\quad Offset $\omega$ & 1 & 1 & 1 \\
+\quad Price of risk $\gamma_y$ & 2.5 & 2.5 & 2.5 \\[4pt]
+\multicolumn{4}{l}{\emph{Additional state variable}} \\
+\quad Exposure $k$ & 0.035 & 0.07 & 0.10 \\
+\quad Price of risk $\gamma_y$ & 2.5 & 2.5 & 2.5 \\[4pt]
+\multicolumn{4}{l}{\emph{Crash factor}} \\
+\quad Exposure $k$ & 0.035 & 0.07 & $0.10\,\tilde z_{it}$ \\[4pt]
+\multicolumn{4}{l}{\emph{Nonlinear price of risk}} \\
+\quad State $s_t$ & interest rate & separate state & productivity $x_t$ \\
+\quad Price affected & $\sigma_m$ (cash flows) & $\gamma_x$ & $\gamma_x$ \\
+\bottomrule
+\end{tabular}
+\renewcommand{\thetable}{D.1}\providecommand{\theHtable}{}\renewcommand{\theHtable}{D.1}
+\caption{Parameters of the extensions: In the intrinsic extensions of BGN and KP, industries are listed from the smallest to the largest average firm size. Prices of risk are annualized. The reference exposure $\bar k$ is the lowest $k_f$ in the interactive extensions of BGN and KP, and zero in the interactive extension of GS and in the intrinsic extensions.}
+\label{tab:extensions}
+\addtocounter{table}{-1} % so that the first table in the main text is Table 1
+\end{table}
+
+
+\end{appendices}
+\clearpage
+\bibliography{bibliography}
+
+\clearpage
+\input{Tables (main)/for tex/tab_classical}
+\input{Tables (main)/for tex/tab_summary.tex}
+\input{Tables (main)/for tex/tab_weightcorr.tex}
+\input{Tables (main)/for tex/tab_dkkm_benchmark.tex}
+\input{Tables (main)/for tex/tab_dkkm_interactive.tex}
+\input{Tables (main)/for tex/tab_dkkm_intrinsic.tex}
+\input{Tables (main)/for tex/tab_dkkm_crash.tex}
+\input{Tables (main)/for tex/tab_dkkm_price.tex}
+\input{Tables (main)/for tex/tab_dkkm_state.tex}
+\end{document}
